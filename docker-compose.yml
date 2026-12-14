@@ -1,0 +1,27 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes: ["mongo_data:/data/db"]
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/rule_platform
+      CORS_ORIGIN: http://localhost:3000
+    ports: ["8080:8080"]
+    depends_on: [mongodb]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8080
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    depends_on: [backend]
+
+volumes:
+  mongo_data:

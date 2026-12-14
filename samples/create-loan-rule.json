@@ -1,0 +1,17 @@
+{
+  "applicationKey": "loan-app",
+  "ruleKey": "adult-income-check",
+  "name": "Adult with sufficient income",
+  "description": "Generic loan eligibility example",
+  "priority": 100,
+  "matchType": "ALL",
+  "executionMode": "ALL_MATCH",
+  "conditions": [
+    {"field": "age", "dataType": "NUMBER", "operator": "GTE", "value": "21"},
+    {"field": "monthlyIncome", "dataType": "NUMBER", "operator": "GTE", "value": "30000"}
+  ],
+  "actions": [
+    {"targetField": "eligibility", "dataType": "STRING", "value": "ELIGIBLE"},
+    {"targetField": "approvalLevel", "dataType": "STRING", "value": "AUTO"}
+  ]
+}

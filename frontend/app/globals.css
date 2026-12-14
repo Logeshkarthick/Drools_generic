@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f6fb;
+  color: #17223b;
+  font-family: Inter, Arial, sans-serif;
+}
+
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 28px;
+}
+
+header {
+  padding: 38px;
+  border-radius: 20px;
+  color: white;
+  background: linear-gradient(135deg, #312e81, #7c3aed);
+  margin-bottom: 20px;
+}
+
+header span {
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+header h1 {
+  margin: 10px 0 6px;
+}
+
+section {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  margin: 18px 0;
+  box-shadow: 0 8px 28px #17223b12;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rule-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr auto;
+  gap: 9px;
+  margin: 9px 0;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr auto;
+  gap: 9px;
+  margin: 9px 0;
+}
+
+label {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cdd5e3;
+  border-radius: 8px;
+  background: white;
+}
+
+label input,
+label select {
+  margin-top: 6px;
+}
+
+textarea {
+  font-family: monospace;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 15px;
+  background: #5b21b6;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.secondary {
+  background: #334155;
+  margin: 0;
+}
+
+.danger {
+  background: #b91c1c;
+  margin: 0;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  background: #111827;
+  color: #bbf7d0;
+  padding: 14px;
+  border-radius: 9px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 13px;
+}
+
+.cards article {
+  border: 1px solid #e0e5ef;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.cards span {
+  float: right;
+}
+
+.active {
+  color: #15803d;
+}
+
+.inactive {
+  color: #64748b;
+}
+
+.message {
+  color: #4338ca;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  main {
+    padding: 12px;
+  }
+
+  .rule-row,
+  .action-row {
+    grid-template-columns: 1fr;
+  }
+
+  .title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
